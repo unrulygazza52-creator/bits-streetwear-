@@ -61,6 +61,8 @@ cartButtons.forEach(function (button) {
 
         };
 
+        cartItems.push(cartItem);
+
         cartTotal += price;
 
         document.getElementById("cart-total").textContent = cartTotal.toFixed(2);

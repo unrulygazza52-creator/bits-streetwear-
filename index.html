@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 </head>
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>B.I.T.S. | Born In The Streets</title>
 <link rel="stylesheet" href="style.css">
@@ -9,53 +9,41 @@
 
 <body>
     <header>
-        <h1>B.I.T.S.</h1>
-        <button class="menu-toggle">☰</button>
-        <nav>
 
-            <img src="bits-logo.png" alt="B.I.T.S. Logo" class="logo">
+    <h1>B.I.T.S.</h1>
 
-            <a href="#">Home</a>
+    <button class="menu-toggle">☰</button>
 
-            <a href="#">Shop</a>
+    <nav>
 
-            <a href="#about">About</a>
+        <img src="bits-logo.png" alt="B.I.T.S. Logo" class="logo">
 
-            <a href="#">Contact</a>
+        <a href="#">Home</a>
 
-        </nav>
-        <div class="cart">
+        <a href="#">Shop</a>
 
-            🛒 Cart: <span id="cart-count">0</span>
+        <a href="#about">About</a>
 
-        </div>
-        <div id="cart-items"></div>
-        <p>Total: GHS <span id="cart-total">0.00</span></p>
-        <button id="checkout-btn">PROCEED TO CHECKOUT</button>
-        <div id="checkout-form" style="display: none;">
+        <a href="#">Contact</a>
 
-            <h3>Customer Details</h3>
+    </nav>
 
-            <label>Full Name:</label>
+    <div class="cart">
 
-            <input type="text" id="customer-name" placeholder="Enter your name">
+        🛒 Cart: <span id="cart-count">0</span>
 
-            <label>Phone Number:</label>
+    </div>
 
-            <input type="tel" id="customer-phone" placeholder="Enter your phone number">
+</header>
 
-            <label>Email Address:</label>
+<div id="cart-panel">
 
-            <input type="email" id="customer-email" placeholder="Enter your email address">
+    <div id="cart-items"></div>
 
-            <label>Delivery Address:</label>
+    <p>Total: GHS <span id="cart-total">0.00</span></p>
 
-            <textarea id="customer-address" placeholder="Enter your delivery address"></textarea>
+    <button id="checkout-btn">PROCEED TO CHECKOUT</button>
 
-            <button id="confirm-order">CONFIRM ORDER</button>
-
-        </div>
-    </header>
     <section class="hero">
         <h2>BORN IN THE STREETS</h2>
         <P>STREET ROOTS. BIGGER DREAMS.</P>

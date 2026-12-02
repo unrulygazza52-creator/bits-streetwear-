@@ -1,0 +1,29 @@
+{
+
+  "name": "bits-payment-backend",
+
+  "version": "1.0.0",
+
+  "description": "B.I.T.S. secure payment backend",
+
+  "main": "server.js",
+
+  "scripts": {
+
+    "start": "node server.js"
+
+  },
+
+  "dependencies": {
+
+    "express": "^4.21.2",
+
+    "axios": "^1.7.9",
+
+    "cors": "^2.8.5",
+
+    "dotenv": "^16.4.7"
+
+  }
+
+}

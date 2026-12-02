@@ -123,52 +123,42 @@ checkoutButton.addEventListener("click", function () {
 
 const confirmOrderButton = document.getElementById("confirm-order");
 
-console.log("Confirm button connected:", confirmOrderButton);
-
 confirmOrderButton.addEventListener("click", function () {
-
-    console.log("Confirm button clicked!");
 
     const customerName = document.getElementById("customer-name").value.trim();
 
     const customerPhone = document.getElementById("customer-phone").value.trim();
 
+    const customerEmail = document.getElementById("customer-email").value.trim();
+
     const customerAddress = document.getElementById("customer-address").value.trim();
 
-    if (customerName === "" || customerPhone === "" || customerAddress === "") {
+    if (
+
+        customerName === "" ||
+
+        customerPhone === "" ||
+
+        customerEmail === "" ||
+
+        customerAddress === ""
+
+    ) {
 
         alert("Please fill in all your details.");
 
-    } else {
+        return;
 
-        const orderItems = Array.from(cartItemsDisplay.querySelectorAll("p"))
+    }
 
-            .map(item => item.firstChild.textContent.trim())
+    if (cartItems.length === 0) {
 
-            .join("\n");
+        alert("Your cart is empty.");
 
-        if (typeof emailjs === "undefined") {
+        return;
 
-    alert("Email service is currently unavailable. Please try again later.");
+    }
 
-    return;
+    alert("Your checkout details are ready!");
 
-}
-        emailjs.send("service_2b9pz11", "template_io1u6t7", {
-            customer_name: customerName,
-            customer_phone: customerPhone,
-            customer_address: customerAddress,
-            order_items: orderItems,
-            order_total: cartTotal.toFixed(2)
-        })
-        .then(function(response) {
-            alert("Thank you, " + customerName + "! Your order has been sent.");
-            console.log("Email sent:", response.status, response.text);
-        }, function (error) {
-            alert("Sorry, your order email could not be sent. Please try again.");
-            console.error("EmailJs error:", error);
-        });        
-
-    } 
-
-});     
+});

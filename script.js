@@ -144,7 +144,7 @@ confirmOrderButton.addEventListener("click", function () {
         })
         .then(function(response) {
             alert("Thank you, " + customerName + "! Your order has been sent.");
-            console.log("Email sent:", response.status, responsible.text);
+            console.log("Email sent:", response.status, response.text);
         }, function (error) {
             alert("Sorry, your order email could not be sent. Please try again.");
             console.error("EmailJs error:", error);

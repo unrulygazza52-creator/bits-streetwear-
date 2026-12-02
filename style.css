@@ -527,5 +527,29 @@ nav a:hover {
 
     }
 
-}
+} 
+
+    @media (max-width: 520px) {
+
+    header {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        padding: 15px;
+
+        gap: 15px;
+
+    }
+
+    #checkout-btn {
+
+        width: 100%;
+
+        box-sizing: border-box;
+
+    }
+
+}    
         

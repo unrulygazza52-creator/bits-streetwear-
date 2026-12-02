@@ -111,7 +111,7 @@ checkoutButton.addEventListener("click", function () {
 
     console.log("Checkout button clicked");
 
-    if (cartCount === 0) {
+    if (cartItems.length === 0) { 
 
         alert("Your cart is empty. Add some products first!");
 

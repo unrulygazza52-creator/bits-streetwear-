@@ -27,6 +27,7 @@ navLinks.forEach(function (link) {
 
 let cartCount = 0;
 let cartTotal = 0;
+const cartItems = [] 
 
 const cartCountDisplay = document.getElementById("cart-count");
 
@@ -44,11 +45,21 @@ cartButtons.forEach(function (button) {
 
         const product = button.closest(".product");
 
+        const productId = product.dataset.id;
+
         const productName = product.querySelector("h3").textContent;
 
         const productPrice = product.querySelector(".price").textContent;
 
         const price = parseFloat(productPrice.replace("GHS", "").trim());
+
+        const cartItem = {
+        
+            id: productId,
+
+            quantity: 1
+
+        });
 
         cartTotal += price;
 
@@ -65,6 +76,14 @@ cartButtons.forEach(function (button) {
         removeButton.addEventListener("click", function () {
 
             cartCount--;
+
+            const index = cartItems.indexOf(cartItem);
+
+            if (index !== -1) {
+
+                cartItems.splice(index, 1);
+
+            } 
 
             cartTotal -= price
 

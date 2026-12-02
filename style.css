@@ -551,5 +551,59 @@ nav a:hover {
 
     }
 
-}    
+} 
+
+        #cart-panel {
+
+    width: 100%;
+
+    max-width: 500px;
+
+    margin: 20px auto;
+
+    padding: 15px;
+
+    box-sizing: border-box;
+
+}
+
+#cart-panel button {
+
+    max-width: 100%;
+
+    box-sizing: border-box;
+
+}
+
+#cart-panel input,
+
+#cart-panel textarea {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    box-sizing: border-box;
+
+}
+
+@media (max-width: 520px) {
+
+    #cart-panel {
+
+        padding: 12px;
+
+        margin: 10px auto;
+
+    }
+
+    #checkout-btn {
+
+        width: 100%;
+
+        white-space: normal;
+
+    }
+
+} 
         

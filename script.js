@@ -161,6 +161,6 @@ confirmOrderButton.addEventListener("click", function () {
 
     }
 
-    alert("Your checkout details are ready!");
+    alert("Online checkout is coming soon. Please check back later!");
 
 });

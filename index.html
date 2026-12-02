@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+</head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B.I.T.S. | Born In The Streets</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>B.I.T.S.</h1>
+        <button class="menu-toggle">☰</button>
+        <nav>
+
+            <img src="bits-logo.png" alt="B.I.T.S. Logo" class="logo">
+
+            <a href="#">Home</a>
+
+            <a href="#">Shop</a>
+
+            <a href="#about">About</a>
+
+            <a href="#">Contact</a>
+
+        </nav>
+        <div class="cart">
+
+            🛒 Cart: <span id="cart-count">0</span>
+
+        </div>
+        <div id="cart-items"></div>
+        <p>Total: GHS <span id="cart-total">0.00</span></p>
+        <button id="checkout-btn">PROCEED TO CHECKOUT</button>
+        <div id="checkout-form" style="display: none;">
+
+            <h3>Customer Details</h3>
+
+            <label>Full Name:</label>
+
+            <input type="text" id="customer-name" placeholder="Enter your name">
+
+            <label>Phone Number:</label>
+
+            <input type="tel" id="customer-phone" placeholder="Enter your phone number">
+
+            <label>Delivery Address:</label>
+
+            <textarea id="customer-address" placeholder="Enter your delivery address"></textarea>
+
+            <button id="confirm-order">CONFIRM ORDER</button>
+
+        </div>
+    </header>
+    <section class="hero">
+        <h2>BORN IN THE STREETS</h2>
+        <P>STREET ROOTS. BIGGER DREAMS.</P>
+        <button>SHOP NOW</button>
+    </section>
+    <section class="about" id="about">
+
+        <h2>OUR STORY</h2>
+
+        <p>
+
+            Born In The Streets is more than a clothing brand.
+
+            It represents our roots, our culture and our ambition.
+
+            Inspired by African street culture, we combine luxury
+
+            and streetwear to create a unique identity.
+
+        </p>
+
+        <h3>STREET ROOTS. BIGGER DREAMS.</h3>
+        <section>
+            <section class="about" id="about">
+
+                <h2>ABOUT B.I.T.S.</h2>
+
+                <p>
+
+                    Born In The Streets is more than a clothing brand.
+
+                    It's a lifestyle inspired by street culture,
+
+                    ambition and creativity.
+
+                </p>
+
+                <p>
+
+                    We represent where we come from and where
+
+                    we're determined to go.
+
+                </p>
+
+                <h3>STREET ROOTS. BIGGER DREAMS.</h3>
+                <a href="#about" class="story-btn">OUR STORY</a>
+
+            </section>
+            <section class="products">
+                <h2>OUR COLLECTION</h2>
+                <div class="product-container">
+                    <div class="product">
+                        <img src="tshirt.jpg" alt="B.I.T.S. Signature T-Shirt">
+                        <h3>B.I.T.S. Signature T-Shirt</h3>
+                        <p>Premium streetwear. Born In The Streets.</p>
+                        <p class="price">GHS 150.00</p>
+                        <button class="cart-btn">ADD TO CART</button>
+                    </div>
+                    <div class="product">
+                        <img src="hoodie.jpg" alt="B.I.T.S. Premium Hoodie">
+                        <h3>B.I.T.S. Premium Hoodie</h3>
+                        <p>Premium comfort. Authentic street culture.</p>
+                        <p class="price">GHS 350.00</p>
+                        <button class="cart-btn">ADD TO CART</button>
+                    </div>
+                    <div class="product">
+                        <img src="cap.jpg" alt="B.I.T.S. Classic Cap">
+                        <h3>B.I.T.S. Classic Cap</h3>
+                        <p>Everyday style. Streetwear identity.</p>
+                        <p class="price">GHS 100.OO</p>
+                        <button class="cart-btn">ADD TO CART</button>
+                        <lin </div>
+                    </div>
+            </section>
+            </div>
+
+            </div>
+        </section>
+        <footer>
+            <p>© 2026 B.I.T.S. - Born In The Streets</p>
+        </footer>
+        <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+        <script src="script.js"></script>
+
+</body>
+
+</html>

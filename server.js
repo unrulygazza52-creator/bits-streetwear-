@@ -44,7 +44,7 @@ app.post("/initialize-payment", async (req, res) => {
 
         const { email, items } = req.body;
 
-        if (!email  !Array.isArray(items)  items.length === 0) {
+        if (!email ||  !Array.isArray(items) || items.length === 0) {
 
             return res.status(400).json({
 
@@ -104,7 +104,7 @@ app.post("/initialize-payment", async (req, res) => {
 
                 headers: {
 
-                    Authorization: Bearer ${process.env.PAYSTACK_SECRET_KEY},
+                    Authorization: `Bearer ${process.env.PAYSTACK_SECRET_KEY}`,
 
                     "Content-Type": "application/json"
 
@@ -144,7 +144,7 @@ app.get("/verify-payment/:reference", async (req, res) => {
 
         const response = await axios.get(
 
-            https://api.paystack.co/transaction/verify/${encodeURIComponent(req.params.reference)},
+            `https://api.paystack.co/transaction/verify/${encodeURIComponent(req.params.reference)}`
 
             {
 

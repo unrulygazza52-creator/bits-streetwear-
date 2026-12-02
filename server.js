@@ -16,7 +16,7 @@ app.use(cors({
 
 app.use(express.json());
 
-// Check whether the server is running
+// Check whether server is running
 
 app.get("/", (req, res) => {
 
@@ -24,7 +24,7 @@ app.get("/", (req, res) => {
 
 });
 
-// Product prices in Ghana cedis
+// Product prices in pesewas
 
 const products = {
 
@@ -60,9 +60,17 @@ app.post("/initialize-payment", async (req, res) => {
 
             const price = products[item.id];
 
-            if (!price  !Number.isInteger(item.quantity) 
+            if (
 
-                item.quantity < 1 || item.quantity > 20) {
+                !price ||
+
+                !Number.isInteger(item.quantity) ||
+
+                item.quantity < 1 ||
+
+                item.quantity > 20
+
+            ) {
 
                 return res.status(400).json({
 
@@ -110,7 +118,13 @@ app.post("/initialize-payment", async (req, res) => {
 
     } catch (error) {
 
-        console.error("Payment error:", error.response?.data || error.message);
+        console.error(
+
+            "Payment error:",
+
+            error.response?.data || error.message
+
+        );
 
         res.status(500).json({
 
@@ -144,7 +158,19 @@ app.get("/verify-payment/:reference", async (req, res) => {
 
         );
 
-        res.json(response.data.data);
+        const payment = response.data.data;
+
+        if (payment.status !== "success" || payment.currency !== "GHS") {
+
+            return res.status(400).json({
+
+                message: "Payment has not been successfully verified."
+
+            });
+
+        }
+
+        res.json(payment);
 
     } catch (error) {
 

@@ -59,7 +59,7 @@ cartButtons.forEach(function (button) {
 
             quantity: 1
 
-        });
+        };
 
         cartTotal += price;
 

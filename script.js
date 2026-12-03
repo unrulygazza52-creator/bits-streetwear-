@@ -1,8 +1,8 @@
 if (typeof emailjs !== "undefined") {
     emailjs.init({
-    publicKey: "Sj985RZh_GsBSpela"
-});
-} 
+        publicKey: "Sj985RZh_GsBSpela"
+    });
+}
 const menuToggle = document.querySelector(".menu-toggle");
 
 const nav = document.querySelector("nav");
@@ -27,7 +27,6 @@ navLinks.forEach(function (link) {
 
 let cartCount = 0;
 let cartTotal = 0;
-const cartItems = [] 
 
 const cartCountDisplay = document.getElementById("cart-count");
 
@@ -45,23 +44,11 @@ cartButtons.forEach(function (button) {
 
         const product = button.closest(".product");
 
-        const productId = product.dataset.id;
-
         const productName = product.querySelector("h3").textContent;
 
         const productPrice = product.querySelector(".price").textContent;
 
         const price = parseFloat(productPrice.replace("GHS", "").trim());
-
-        const cartItem = {
-        
-            id: productId,
-
-            quantity: 1
-
-        };
-
-        cartItems.push(cartItem);
 
         cartTotal += price;
 
@@ -78,14 +65,6 @@ cartButtons.forEach(function (button) {
         removeButton.addEventListener("click", function () {
 
             cartCount--;
-
-            const index = cartItems.indexOf(cartItem);
-
-            if (index !== -1) {
-
-                cartItems.splice(index, 1);
-
-            } 
 
             cartTotal -= price
 
@@ -111,7 +90,7 @@ checkoutButton.addEventListener("click", function () {
 
     console.log("Checkout button clicked");
 
-    if (cartItems.length === 0) { 
+    if (cartCount === 0) {
 
         alert("Your cart is empty. Add some products first!");
 
@@ -125,42 +104,52 @@ checkoutButton.addEventListener("click", function () {
 
 const confirmOrderButton = document.getElementById("confirm-order");
 
+console.log("Confirm button connected:", confirmOrderButton);
+
 confirmOrderButton.addEventListener("click", function () {
+
+    console.log("Confirm button clicked!");
 
     const customerName = document.getElementById("customer-name").value.trim();
 
     const customerPhone = document.getElementById("customer-phone").value.trim();
 
-    const customerEmail = document.getElementById("customer-email").value.trim();
-
     const customerAddress = document.getElementById("customer-address").value.trim();
 
-    if (
-
-        customerName === "" ||
-
-        customerPhone === "" ||
-
-        customerEmail === "" ||
-
-        customerAddress === ""
-
-    ) {
+    if (customerName === "" || customerPhone === "" || customerAddress === "") {
 
         alert("Please fill in all your details.");
 
-        return;
+    } else {
+
+        const orderItems = Array.from(cartItemsDisplay.querySelectorAll("p"))
+
+            .map(item => item.firstChild.textContent.trim())
+
+            .join("\n");
+
+        if (typeof emailjs === "undefined") {
+
+            alert("Email service is currently unavailable. Please try again later.");
+
+            return;
+
+        }
+        emailjs.send("service_2b9pz11", "template_io1u6t7", {
+            customer_name: customerName,
+            customer_phone: customerPhone,
+            customer_address: customerAddress,
+            order_items: orderItems,
+            order_total: cartTotal.toFixed(2)
+        })
+            .then(function (response) {
+                alert("Thank you, " + customerName + "! Your order has been sent.");
+                console.log("Email sent:", response.status, response.text);
+            }, function (error) {
+                alert("Sorry, your order email could not be sent. Please try again.");
+                console.error("EmailJs error:", error);
+            });
 
     }
-
-    if (cartItems.length === 0) {
-
-        alert("Your cart is empty.");
-
-        return;
-
-    }
-
-    alert("Online checkout is coming soon. Please check back later!");
 
 });

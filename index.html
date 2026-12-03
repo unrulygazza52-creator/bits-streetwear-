@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 </head>
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>B.I.T.S. | Born In The Streets</title>
 <link rel="stylesheet" href="style.css">
@@ -9,41 +9,49 @@
 
 <body>
     <header>
+        <h1>B.I.T.S.</h1>
+        <button class="menu-toggle">☰</button>
+        <nav>
 
-    <h1>B.I.T.S.</h1>
+            <img src="bits-logo.png" alt="B.I.T.S. Logo" class="logo">
 
-    <button class="menu-toggle">☰</button>
+            <a href="#">Home</a>
 
-    <nav>
+            <a href="#">Shop</a>
 
-        <img src="bits-logo.png" alt="B.I.T.S. Logo" class="logo">
+            <a href="#about">About</a>
 
-        <a href="#">Home</a>
+            <a href="#">Contact</a>
 
-        <a href="#">Shop</a>
+        </nav>
+        <div class="cart">
 
-        <a href="#about">About</a>
+            🛒 Cart: <span id="cart-count">0</span>
 
-        <a href="#">Contact</a>
+        </div>
+        <div id="cart-items"></div>
+        <p>Total: GHS <span id="cart-total">0.00</span></p>
+        <button id="checkout-btn">PROCEED TO CHECKOUT</button>
+        <div id="checkout-form" style="display: none;">
 
-    </nav>
+            <h3>Customer Details</h3>
 
-    <div class="cart">
+            <label>Full Name:</label>
 
-        🛒 Cart: <span id="cart-count">0</span>
+            <input type="text" id="customer-name" placeholder="Enter your name">
 
-    </div>
+            <label>Phone Number:</label>
 
-</header>
+            <input type="tel" id="customer-phone" placeholder="Enter your phone number">
 
-<div id="cart-panel">
+            <label>Delivery Address:</label>
 
-    <div id="cart-items"></div>
+            <textarea id="customer-address" placeholder="Enter your delivery address"></textarea>
 
-    <p>Total: GHS <span id="cart-total">0.00</span></p>
+            <button id="confirm-order">CONFIRM ORDER</button>
 
-    <button id="checkout-btn">PROCEED TO CHECKOUT</button>
-
+        </div>
+    </header>
     <section class="hero">
         <h2>BORN IN THE STREETS</h2>
         <P>STREET ROOTS. BIGGER DREAMS.</P>
@@ -96,25 +104,25 @@
             <section class="products">
                 <h2>OUR COLLECTION</h2>
                 <div class="product-container">
-                    <div class="product" data-id="tshirt"> 
+                    <div class="product">
                         <img src="tshirt.jpg" alt="B.I.T.S. Signature T-Shirt">
                         <h3>B.I.T.S. Signature T-Shirt</h3>
                         <p>Premium streetwear. Born In The Streets.</p>
                         <p class="price">GHS 150.00</p>
                         <button class="cart-btn">ADD TO CART</button>
                     </div>
-                    <div class="product" data-id="hoodie">
+                    <div class="product">
                         <img src="hoodie.jpg" alt="B.I.T.S. Premium Hoodie">
                         <h3>B.I.T.S. Premium Hoodie</h3>
                         <p>Premium comfort. Authentic street culture.</p>
                         <p class="price">GHS 350.00</p>
                         <button class="cart-btn">ADD TO CART</button>
                     </div>
-                    <div class="product" data-id="cap">
+                    <div class="product">
                         <img src="cap.jpg" alt="B.I.T.S. Classic Cap">
                         <h3>B.I.T.S. Classic Cap</h3>
                         <p>Everyday style. Streetwear identity.</p>
-                        <p class="price">GHS 100.00</p>
+                        <p class="price">GHS 100.OO</p>
                         <button class="cart-btn">ADD TO CART</button>
                         <lin </div>
                     </div>
@@ -131,28 +139,4 @@
 
 </body>
 
-</html> 
-
-#checkout-form {
-
-    width: 100%;
-
-    max-width: 100%;
-
-    box-sizing: border-box;
-
-    padding: 15px;
-
-}
-
-#checkout-form input,
-
-#checkout-form textarea {
-
-    width: 100%;
-
-    max-width: 100%;
-
-    box-sizing: border-box;
-
-} 
+</html>

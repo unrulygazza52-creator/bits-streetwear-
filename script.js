@@ -116,6 +116,14 @@ confirmOrderButton.addEventListener("click", function () {
 
     const customerAddress = document.getElementById("customer-address").value.trim();
 
+    if (!customerEmail || !customerEmail.includes("@")) {
+
+    alert("Please enter a valid email address.");
+
+    return;
+
+}
+
     if (customerName === "" || customerPhone === "" || customerAddress === "") {
 
         alert("Please fill in all your details.");
@@ -138,6 +146,7 @@ confirmOrderButton.addEventListener("click", function () {
         emailjs.send("service_2b9pz11", "template_io1u6t7", {
             customer_name: customerName,
             customer_phone: customerPhone,
+            customer_email: customerEmail,
             customer_address: customerAddress,
             order_items: orderItems,
             order_total: cartTotal.toFixed(2)
